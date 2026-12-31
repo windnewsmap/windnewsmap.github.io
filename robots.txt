@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://jisukim2255.github.io/sitemap.xml
+Sitemap: https://windnewsmap.github.io/sitemap.xml

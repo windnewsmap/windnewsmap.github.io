@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>해상풍력 소식 지도</title>
 <meta name="description" content="국내 해상풍력 기사의 제목과 짧은 요약, 원문 링크를 지도에서 봅니다. 사업별 현재 단계와 지역별 요약을 함께 제공합니다.">
-<link rel="canonical" href="https://jisukim2255.github.io/"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="해상풍력 소식 지도"><meta property="og:description" content="국내 해상풍력 기사의 제목과 짧은 요약, 원문 링크를 지도에서 봅니다. 사업별 현재 단계와 지역별 요약을 함께 제공합니다."><meta property="og:url" content="https://jisukim2255.github.io/"><meta property="og:image" content="https://jisukim2255.github.io/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://windnewsmap.github.io/"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="해상풍력 소식 지도"><meta property="og:description" content="국내 해상풍력 기사의 제목과 짧은 요약, 원문 링크를 지도에서 봅니다. 사업별 현재 단계와 지역별 요약을 함께 제공합니다."><meta property="og:url" content="https://windnewsmap.github.io/"><meta property="og:image" content="https://windnewsmap.github.io/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -240,7 +240,7 @@ function card(){ // 고른 위치: 요약 다음에 바로 기사가 오고, 공
  const L=D.articles.filter(a=>match(a)),see=()=>{if(!wide()&&L.length)b.append(btn('act',`기사 ${L.length}건 보기`,()=>$('cnt').scrollIntoView({behavior:calm?'auto':'smooth'})))};
  if(!p){const d=mk('div','pl');G.forEach(i=>d.append(btn('txt',by[i].name,()=>pick(i))));b.append(mk('h2','',`가까운 ${G.length}곳`),x,d);see();return}
  const w=mk('p');w.textContent=p.region;const[sp,is,fx]=state(p);b.append(mk('h2','',p.name),x,w,sp,is);see();b.append(fx);if(p.brief)b.append(mk('p','brief',p.brief));const t=wide()?m:b,NT=D.notices.filter(a=>a.places.includes(p.id));if(NT.length)t.append(mk('h3','',`공식 공고와 발표 ${NT.length}건`),notes(NT));else t.append(mk('p','meta','연결된 공식 공고는 아직 없습니다. ‘공식 공고’에서 직접 찾아볼 수 있습니다.'));
- const u0=`https://jisukim2255.github.io/#${p.id}`,cp=btn('txt','이 위치 링크 복사',async()=>{try{await navigator.clipboard.writeText(u0);cp.textContent='링크를 복사했습니다'}catch{cp.replaceWith(mk('p','',u0))}});
+ const u0=`https://windnewsmap.github.io/#${p.id}`,cp=btn('txt','이 위치 링크 복사',async()=>{try{await navigator.clipboard.writeText(u0);cp.textContent='링크를 복사했습니다'}catch{cp.replaceWith(mk('p','',u0))}});
  const st=btn('txt','',()=>{fav.has(p.id)?fav.delete(p.id):fav.add(p.id);save('owmap-public-fav',[...fav]);favs();sync();lab()}),lab=()=>{st.textContent=fav.has(p.id)?'★ 관심 위치에서 빼기':'☆ 관심 위치에 담기';st.setAttribute('aria-pressed',fav.has(p.id))};lab();t.append(st,cp)}
 function render(){
  if(S.place&&!D.articles.some(a=>match(a))){Object.assign(S,Z,{place:S.place,per:'0'});sync()} // 고른 위치의 기사가 다른 조건에 가려지지 않게
