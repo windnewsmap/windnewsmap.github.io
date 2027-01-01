@@ -114,7 +114,7 @@ body{line-height:1.6}#list a,#list .tl a,#sumr h3 .txt,.is b,h3{font-size:18px}#
 <main id="side"><section id="off" hidden></section><section id="sumr" hidden></section><dl id="dic" hidden></dl>
 <div id="slot"></div>
 <section id="news">
-<div class="f"><input id="q" type="search" placeholder="제목, 언론사, 지역 검색" aria-label="검색"><div id="jump" role="group" aria-label="검색어와 맞는 위치" hidden></div><select id="reg" aria-label="지역"><option value="">모든 지역</option></select><select id="cat" aria-label="주제"><option value="">모든 주제</option></select><select id="per" aria-label="기간"><option value="365">최근 1년</option><option value="0">전체 기간</option><option value="1">1일 이내</option><option value="30">30일 이내</option><option value="90">90일 이내</option></select></div>
+<div class="f"><input id="q" type="search" placeholder="제목, 지역, 사업자 검색" aria-label="검색"><div id="jump" role="group" aria-label="검색어와 맞는 위치" hidden></div><select id="reg" aria-label="지역"><option value="">모든 지역</option></select><select id="cat" aria-label="주제"><option value="">모든 주제</option></select><select id="per" aria-label="기간"><option value="365">최근 1년</option><option value="0">전체 기간</option><option value="1">1일 이내</option><option value="30">30일 이내</option><option value="90">90일 이내</option></select></div>
 <div id="st" role="group" aria-label="사업 단계"></div><p id="why" hidden></p><section id="regs" hidden></section>
 <div class="row bars"><b id="barh"></b><button class="txt" id="bart"></button></div>
 <div id="mon" role="group" aria-label="기간별 기사 수, 누르면 그 기간만 표시"></div>
@@ -165,7 +165,7 @@ const match=(a,skip='')=>{
  if(skip!=='per'&&!inPer(a))return false;
  if(S.stage&&!a.places.some(p=>by[p].stage===S.stage))return false;
  if(skip!=='mon'&&S.mon&&a.date.slice(0,7)!==S.mon)return false;
- const t=[a.title,a.press,a.cat,a.sum||'',...a.places.flatMap(p=>[by[p].name,by[p].region,...(by[p].alias||[])])].join(' ').toLowerCase();
+ const t=[a.title,a.press,a.cat,a.sum||'',...a.places.flatMap(p=>[by[p].name,by[p].region,by[p].who||'',...(by[p].alias||[])])].join(' ').toLowerCase();
  return S.q.toLowerCase().split(/\s+/).every(w=>t.includes(w))};
 const NAMES=[['동해',130.6,38.05,1],['서해',124.75,36.7,1],['남해',128.3,33.9,1],['울릉도',130.86,37.5],['독도',131.8669,37.2408]];
 function names(){
@@ -290,7 +290,7 @@ function size(){
  const path=d3.geoPath(d3.geoTransform({point(x,y){const p=proj([x,y]);this.stream.point(p[0],p[1])}}));
  far.attr('d',path(G.other));[[lo,G.lo],[hi,G.hi]].forEach(([g,d])=>g.selectAll('path').data([['nk',d.nk],['land',d.land],['ln',d.lines],['edge',d.edge]]).join('path').attr('class',v=>v[0]).attr('d',v=>path(v[1])));detail();
  zoom.extent([[0,0],[W,H]]).translateExtent([[-W*.3,-H*.3],[W*1.3,H*1.3]]);names();pins();if(by){card();look()}}
-function jump(){const q=S.q.toLowerCase(),L=q?D.places.filter(p=>`${p.name} ${p.region} ${(p.alias||[]).join(' ')}`.toLowerCase().includes(q)).slice(0,5):[];$('jump').hidden=!L.length;
+function jump(){const q=S.q.toLowerCase(),L=q?D.places.filter(p=>`${p.name} ${p.region} ${p.who||''} ${(p.alias||[]).join(' ')}`.toLowerCase().includes(q)).slice(0,5):[];$('jump').hidden=!L.length;
  $('jump').replaceChildren(...L.map(p=>btn('',`${p.name} 위치로`,()=>{S.q='';sync();jump();pick(p.id);if(!wide())$('map').scrollIntoView()})))}
 $('q').oninput=e=>{S.q=e.target.value.trim();S.place=S.grp='';lim=10;jump();render()};
 $('bart').onclick=()=>{S.per='0';S.mon='';sync();lim=10;render()};
