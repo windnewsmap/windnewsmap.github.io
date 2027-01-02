@@ -74,7 +74,7 @@ input,select{height:44px;width:100%;padding:0 10px;border:1px solid light-dark(#
 .tools{display:grid;grid-template-columns:repeat(4,auto)}.tools button{min-height:44px;padding:0 2px;border:0;border-bottom:3px solid #0000;background:none;font-size:15px;color:#fff}.tools button:hover{border-color:#fff6}.tools [aria-pressed=true],.tools [aria-expanded=true]{border-color:#fff;font-weight:700}.tools :focus-visible{outline-color:#fff;outline-offset:-3px}
 .big #side,.big #map #place{zoom:1.2}
 
-.row #cnt{scroll-margin-top:14px}#flip{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;min-height:46px;padding:0 22px;border:0;border-radius:23px;background:var(--link);color:var(--bg);font-weight:700;box-shadow:0 2px 10px #0007}
+.reg summary{cursor:pointer;padding:10px 0;color:var(--link)}.pls{list-style:none;margin:0;padding:0}.pls li{padding:2px 0}.pls .txt{min-height:44px;margin-right:6px}.row #cnt{scroll-margin-top:14px}#flip{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;min-height:46px;padding:0 22px;border:0;border-radius:23px;background:var(--link);color:var(--bg);font-weight:700;box-shadow:0 2px 10px #0007}
 #sumr{border-bottom:1px solid var(--rule);padding-bottom:12px}#regs{background:var(--soft);border-radius:6px;padding:4px 12px 10px;margin-top:10px}.reg p{margin:2px 0}.brief{font-size:15px;margin:6px 0 0}#sumr h3 .txt{font-weight:700;font-size:17px;padding:0}
 .one #st,.one #why,.one .bars,.one #mon,.one .f{display:none}.rg{display:flex;flex-direction:column}.rg .bars,.rg #mon{order:1}#next{align-self:start}#place .act{margin:8px 0 2px}#more{border-top:1px solid var(--rule);margin-top:6px}
 h3{font-size:16px;margin:12px 0 2px}.now{margin:6px 0 0;font-size:15px}#place .now{font-size:16px;padding:8px 10px;border-radius:6px;background:var(--bg);color:var(--ink)}#map #place .now{background:var(--soft)}
@@ -232,7 +232,8 @@ function notes(q,all){const u=mk('ul','nt');q.forEach(n=>{const l=mk('li');l.app
 const FIND=[['전기위원회 공지사항','https://www.korec.go.kr/notice/selectNoticeList.do','발전사업 허가 심의'],['환경영향평가정보지원시스템','https://www.eiass.go.kr/','환경영향평가서와 주민 의견 수렴'],['연안포털','https://coast.mof.go.kr/','공유수면 점용·사용 현황'],['정책브리핑','https://www.korea.kr/','정부 부처 보도자료'],['제주에너지공사','https://www.jejuenergy.or.kr/','제주 해상풍력 공모와 공지']];
 function official(){const u=mk('ul','nt');FIND.forEach(([a,b,c])=>{const l=mk('li');l.append(link(b,a),mk('span','meta',` ${c}`));u.append(l)});$('off').replaceChildren(mk('h2','','공식 공고와 발표'),mk('p','sub','정부, 지자체, 공공기관이 올린 원문으로 연결합니다. 모든 공고를 담은 목록은 아닙니다.'),notes(D.notices,1),mk('h3','','직접 찾아보는 곳'),u)}
 function region(k){const P=D.places.filter(p=>p.region===k),A=D.articles.filter(a=>a.places.some(i=>by[i].region===k)),c={};P.forEach(p=>c[p.stage]=(c[p.stage]||0)+1);
- const w=mk('div','reg'),m=mk('p','meta',`위치 ${P.length}곳 · 기사 최근 1년 ${A.filter(a=>age(a)<=365).length}건, 전체 ${A.length}건 · ${Object.keys(C).filter(s=>c[s]).map(s=>`${s} ${c[s]}`).join(', ')}`);w.append(m,mk('p','brief',D.regions[k].text),mk('p','meta',`${dt(D.regions[k].date)}까지 모은 기사 기준`));return w}
+ const w=mk('div','reg'),m=mk('p','meta',`위치 ${P.length}곳 · 기사 최근 1년 ${A.filter(a=>age(a)<=365).length}건, 전체 ${A.length}건 · ${Object.keys(C).filter(s=>c[s]).map(s=>`${s} ${c[s]}`).join(', ')}`);w.append(m,mk('p','brief',D.regions[k].text),mk('p','meta',`${dt(D.regions[k].date)}까지 모은 기사 기준`),plist(P));return w}
+function plist(P){const d=mk('details'),u=mk('ul','pls');d.append(mk('summary','',`위치 ${P.length}곳 모두 보기`));Object.keys(C).flatMap(s=>P.filter(p=>p.stage===s)).forEach(p=>{const l=mk('li');l.append(btn('txt',p.name,()=>{if(!$('sumr').hidden)$('sumb').click();pick(p.id);if(!wide())$('map').scrollIntoView()}),` ${p.stage}${p.mw?' · '+gw(p.mw):''}`);u.append(l)});d.append(u);return d}
 function regions(){$('sumr').replaceChildren(mk('h2','','사업 지역별 요약'),mk('p','ai','이 요약은 AI가 기사를 바탕으로 작성했습니다.'),...Object.keys(D.regions).flatMap(k=>{const t=mk('h3');t.append(btn('txt',k,()=>{S.reg=k;S.place=S.grp='';lim=10;sync();setHash();$('sumb').click();render();area(k);top($('regs'))}));return[t,region(k)]}))}
 function card(){ // 고른 위치: 요약 다음에 바로 기사가 오고, 공고와 근거는 기사 아래에 둔다
  const p=by[S.place],G=p?[]:S.grp?S.grp.split(','):[],on=!!p||!!G.length,b=$('place'),m=$('more');b.hidden=!on;$('side').classList.toggle('one',on);$('map').classList.toggle('on',on);$('key').hidden=on&&!wide();(wide()?$('slot'):$('map')).append(b);b.replaceChildren();m.replaceChildren();if(!on)return;
@@ -310,7 +311,7 @@ $('next').onclick=()=>{lim+=10;render()};
 $('zin').onclick=()=>svg.transition().duration(calm?0:250).call(zoom.scaleBy,1.7);
 $('zout').onclick=()=>svg.transition().duration(calm?0:250).call(zoom.scaleBy,1/1.7);
 $('zfit').onclick=()=>{if(S.grp){S.grp='';lim=10;render()}fit()};
-const flip=()=>{const m=$('map').getBoundingClientRect(),far=m.bottom<innerHeight*.35;$('flip').hidden=wide();$('flip').textContent=far?'지도 보기':'목록 보기';$('flip').dataset.to=far?'map':'cnt'};
+const flip=()=>{const m=$('map').getBoundingClientRect(),far=m.bottom<innerHeight*.35;$('flip').hidden=wide()||!far&&$('q').getBoundingClientRect().top<innerHeight-50;$('flip').textContent=far?'지도 보기':'목록 보기';$('flip').dataset.to=far?'map':'cnt'};
 $('flip').onclick=()=>{$($('flip').dataset.to).scrollIntoView({behavior:calm?'auto':'smooth'})};addEventListener('scroll',flip,{passive:true});addEventListener('resize',flip);flip();
 $('skip').onclick=e=>{e.preventDefault();$('news').scrollIntoView();$('q').focus()};
 $('dic').append(...DIC.flatMap(([a,b])=>[mk('dt','',a),mk('dd','',b)]));
